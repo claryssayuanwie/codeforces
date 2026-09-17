@@ -1,0 +1,17 @@
+from collections import Counter, defaultdict
+
+def solve():
+    n = int(input())                        # one number:         5
+    n, k = map(int, input().split())        # few named numbers:  5 3
+    a = list(map(int, input().split()))     # list of numbers:    1 2 3 4 5
+    s = input()                             # a string:           abcde
+
+    # replace with logic
+    ans = 0
+    return ans
+
+t = int(input())
+for _ in range(t):
+    print(solve())
+
+# single test case: delete the t loop and just use print(solve())
