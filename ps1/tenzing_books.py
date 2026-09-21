@@ -10,7 +10,7 @@ def solve():
             if (book | x) != x:
                 break
             u |= book
-        return "Yes" if u == x else "No"
+    return "Yes" if u == x else "No"
 
 t = int(input())
 for _ in range(t):
