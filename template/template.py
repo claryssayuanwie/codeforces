@@ -1,18 +1,15 @@
-from collections import Counter, defaultdict
-
 def solve():
-    # --- input: keep what the problem needs, delete the rest ---
-    n = int(input())                        # one number:         5
-    n, k = map(int, input().split())        # few named numbers:  5 3
-    a = list(map(int, input().split()))     # list of numbers:    1 2 3 4 5
-    s = input()                             # a string:           abcde
-
-    # replace with logic
-    ans = 0
-    return ans
-
-t = int(input())
-for _ in range(t):
-    print(solve())
-
-# single test case: delete the t loop and just use print(solve())
+    n = int(input()) # shops selling drink
+    x = list(map(int, input().split())) # list of prices
+    q = int(input()) # days V wants to buy drink
+    for i in range(q):
+        m = int(input())
+        count = 0
+        for price in x:
+            if m >= price:
+                count += 1
+            else:
+                count += 0
+        print(count) 
+        
+solve()
