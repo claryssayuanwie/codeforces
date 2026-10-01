@@ -17,3 +17,10 @@ def solve():
         print(low)
 
 solve()
+
+# sorting: O(n log n)
+# for - looped q times 
+    # while - log n
+    # O(q log n)
+    # total = o(n log n + q log n) = o((n + q)log n)
+    # space = o(1)
