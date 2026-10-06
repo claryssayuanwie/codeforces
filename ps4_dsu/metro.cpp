@@ -1,33 +1,51 @@
-#include <bits/stdc++.h> 
 #include <iostream>
 #include <vector>
-#include <string>
 
 using namespace std; 
 
-int solve() {
+int main() {
 
     int n, s;
     cin >> n >> s;                
 
     vector<int> a(n); 
+    vector<int> b(n); 
     for (int i = 0; i < n; i++) {
-        cin >> a[i];               // list of numbers:    1 2 3 4 5, creates a vector w/ n elems
+        cin >> a[i];              
+    }
+    for (int i = 0; i < n; i++) {
+        cin >> b[i];              
     }
 
-    string s;
-    cin >> s;                     // a string:           abcde
-
-    // replace with logic
-    int ans = 0;
-
-    return ans;
+    // bob cant move
+    if (a[0] == 0) {
+        cout << "no \n";
+        return 0;
+    }
+    // alice station is closed
+    if (a[s-1] == 0 && b[s-1] == 0) {
+        cout << "no \n";
+        return 0;
+    }
+    // check if bob can go to alice without transfers
+    if (a[s-1] == 1){
+        cout << "yes \n";
+        return 0;
+    }
+    // if only one of alice's station is open
+    // if a[s-1] == 0 but b[s-1] == 1, bob should go to track1 open > s, then take t2
+    // another statement is not needed if b[s-1] is closed if a[s-1] is open since bob can g straight
+    // just write a for loop that checks stations after alice and stop if a[x] and b[x} are open so bob can go and transfer
+    if (a[s-1] == 0 && b[s-1] == 1) {
+        for (int x = s; x < n; x++) {
+            if (a[x] == 1 && b[x] == 1){
+                cout << "yes \n";
+                return 0;
+            }
+        }
+    }
+    cout << "no \n"; 
 }
 
-int main() {
-    cout << solve() << '\n';
-}
 
-// single test case:
-// delete the t loop and just do:
-// cout << solve() << '\n';
+
