@@ -5,7 +5,10 @@ def solve():
 
 # time: O(t), space: O(1)
 
-t = int(input())
-for _ in range(t):
-    print(solve())
-
+def sn(n):
+        total = 0
+        count = 0
+        while count <=n:
+            total += count
+            count +=1
+        return total
