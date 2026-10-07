@@ -23,9 +23,8 @@ void solve() {
     cin >> s;                     // a string:           abcde
 
     // replace with logic
-    int ans = 0;
 
-    return ans;
+    return;
 }
 
 int main() {
@@ -36,7 +35,7 @@ int main() {
     cin >> t;
 
     while (t--) {
-        cout << solve() << '\n';
+        solve();
     }
 
     return 0;
