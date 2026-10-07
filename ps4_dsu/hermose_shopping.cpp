@@ -14,11 +14,28 @@ void solve() {
         cin >> a[i];              
     }
 
+    vector<int> sorted = a;
+    sort(sorted.begin(), sorted.end());
+
     // logic here
+    if (is_sorted(a.begin(), a.end())) {
+        cout << "YES \n";
+        return;
+    }
 
-
-
+    for (int i = 0; i < n; i++) {
+        // make a condition movable if there exists a j for i s.t. j <= i-x
+        bool movable = (i - x >= 0 || i + x < n);
+        // if there is no valid j that pairs for a swap and target sorted arr value != curr val -> print NO
+        if (!movable && a[i] != sorted[i]) {
+            cout << "NO \n";
+            return;
+        }
+    }
+    // passes all checks, out: yes
+    cout << "YES \n";
 }
+
 
 int main() {
     
@@ -32,6 +49,3 @@ int main() {
     return 0;
 }
 
-// single test case:
-// delete the t loop and just do:
-// cout << solve() << '\n';
