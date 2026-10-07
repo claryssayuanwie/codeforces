@@ -5,7 +5,7 @@
 #include <algorithm>
 using namespace std; // cout cin cerr stuff
 
-int solve() {
+void solve() {
     // --- input: keep what the problem needs, delete the rest ---
 
     int n;
