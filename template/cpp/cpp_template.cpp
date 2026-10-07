@@ -1,4 +1,8 @@
 // #include <bits/stdc++.h> // includes most standard c++ libs
+#include <iostream>
+#include <vector>
+#include <string>
+#include <algorithm>
 using namespace std; // cout cin cerr stuff
 
 int solve() {
