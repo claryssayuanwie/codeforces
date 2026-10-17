@@ -1,5 +1,3 @@
-from collections import Counter, defaultdict
-
 def dc(p):
     # base case
     if len(p) == 1:
