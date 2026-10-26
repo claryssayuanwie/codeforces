@@ -1,26 +1,22 @@
-def solve(  ):
+def solve():
     n = int(input())                        
     a = list(map(int, input().split()))    
     # replace w logic
-    x = 0
-    if all(val > 0 for val in a):
-        x = sum(a[:-1])
-    memo = {}
-
-    def f(first, next):
-        if next == n: # only 1 child left, can't do more operations
-            return 0
-        # check if ans is avail from an earlier call
-        if (first, next) in memo:
-            return memo[(first, next)]
-        # else, calculate and save
-        memo[(first, next)] = max(a[first] + f(next, next + 1), 
-                                  -a[next] + f(first, next + 1))
-        # return ans in f
-        return memo[(first, next)]
-    # call f with idx 0, 1 as starting indices
-    x = f(0,1)
-    return x
+    left = 0
+    right = sum(a[1:])
+    best = float('-inf')
+    # let e be the idx of child never chosen by santa - leftover
+    for e in range(n):
+        if e > 0:
+            right -= a[e] # remove a[e] from sum of right side
+        best = max(best, left - right) 
+        # note: elems to the left are all + when picked (either 1st or 2nd), so even if it's initial val is negative, we take abs
+        # for elems to the right, it is considered 2nd so we - all the elems. however, for a[0], since no elem is to its left, a[0] can only be added, even if it is -, we do not take its abs
+        if e == 0:
+            left += a[e] # if e == 0, a[0] always +
+        else:
+            left += abs(a[e])
+    return best
 
 t = int(input())
 for _ in range(t):
