@@ -3,11 +3,11 @@ def solve():
     s = list(input())                           
     q = int(input())   
     n = len(s)
-    tree = [set() for _ in range(4*n)] # store unique chars
+    tree = [0] * (4*n)
 
     def build(p, l, r):
         if l == r: # single char
-            tree[p] = {s[l]}
+            tree[p] = 1 << (ord(s[l]) - ord('a')) # convert char into a bit
             return
         mid = (l + r) // 2
         # build left child
@@ -21,7 +21,7 @@ def solve():
 
     def update(p, l, r, i, val):
         if l == r:
-            tree[p] = {val}
+            tree[p] = 1 << (ord(val) - ord('a'))
             return
         mid = (l + r) // 2
         if i <= mid:
@@ -37,7 +37,7 @@ def solve():
         if ql <= l and r <= qr: #segment fully covered
             return tree[p]
         mid = (l + r) // 2
-        ans = set()
+        ans = 0 # no bits
         # search left
         if ql <= mid:
             ans |= query_tree(2*p, l, mid, ql, qr)
@@ -60,7 +60,7 @@ def solve():
             l = int(query[1]) - 1
             r = int(query[2]) - 1 # 0 index for tree, count up to r-1 bc 0-indexed
             res = query_tree(1, 0, n-1, l, r)
-            print(len(res))
+            print(res.bit_count())
             
             
 
