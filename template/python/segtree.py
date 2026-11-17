@@ -1,73 +1,57 @@
-class LCA:
-    def __init__(self, adj, root=0):
-        n = len(adj)
-        self.adj = adj                  # adj[u] = neighbors of node u
-        self.depth = [0] * n            # Distance from root
-        self.first = [-1] * n           # First position in Euler tour
-        self.euler = []                 # DFS walk, including returns
 
-        self.dfs(root, -1, 0)           # Start at root; no parent
+def solve():
+    n = int(input())
+    a = list(map(int, input().split()))
 
-        m = len(self.euler)
-        self.t = [0] * (4 * m)          # Segment tree stores node IDs
-        self.build(1, 0, m - 1)
+    tree = [0] * (4 * n)
 
-    def dfs(self, u, parent, depth):
-        self.depth[u] = depth
-        self.first[u] = len(self.euler) # Record first appearance
-        self.euler.append(u)           # Record entering u
+    # 1. BUILD
+    def build(p, l, r):
+        if l == r:
+            tree[p] = a[l]
+            return
 
-        for v in self.adj[u]:
-            if v != parent:            # Avoid going back to parent
-                self.dfs(v, u, depth + 1)
-                self.euler.append(u)   # Record returning to u
+        mid = (l + r) // 2
 
-    def shallower(self, u, v):
-        if u == -1:                    # No result on this side
-            return v
-        if v == -1:
-            return u
+        build(2*p, l, mid)
+        build(2*p+1, mid+1, r)
 
-        # Return node ID with smaller depth
-        return u if self.depth[u] < self.depth[v] else v
+        tree[p] = tree[2*p] + tree[2*p+1]
 
-    def build(self, node, b, e):
-        if b == e:                     # One Euler-tour position
-            self.t[node] = self.euler[b]
+    # 2. UPDATE
+    def update(p, l, r, idx, val):
+        if l == r:
+            tree[p] = val
+            return
+
+        mid = (l + r) // 2
+
+        if idx <= mid:
+            update(2*p, l, mid, idx, val)
         else:
-            mid = (b + e) // 2
-            self.build(node * 2, b, mid)
-            self.build(node * 2 + 1, mid + 1, e)
+            update(2*p+1, mid+1, r, idx, val)
 
-            # Store the shallower node from the two children
-            self.t[node] = self.shallower(
-                self.t[node * 2],
-                self.t[node * 2 + 1]
-            )
+        tree[p] = tree[2*p] + tree[2*p+1]
 
-    def query(self, node, b, e, l, r):
-        if b > r or e < l:             # No overlap
-            return -1
+    # 3. QUERY
+    def query(p, l, r, ql, qr):
+        if ql <= l and r <= qr:
+            return tree[p]
 
-        if l <= b and e <= r:          # Entire range is inside query
-            return self.t[node]
+        mid = (l + r) // 2
+        ans = 0
 
-        mid = (b + e) // 2
-        left = self.query(node * 2, b, mid, l, r)
-        right = self.query(node * 2 + 1, mid + 1, e, l, r)
+        if ql <= mid:
+            ans += query(2*p, l, mid, ql, qr)
 
-        return self.shallower(left, right)
+        if qr > mid:
+            ans += query(2*p+1, mid+1, r, ql, qr)
 
-    def lca(self, u, v):
-        l = self.first[u]              # First appearance of u
-        r = self.first[v]              # First appearance of v
+        return ans
 
-        if l > r:                     # Put endpoints in order
-            l, r = r, l
+    # Initialize
+    build(1, 0, n-1)
 
-        # Shallowest node between these positions is the LCA
-        return self.query(1, 0, len(self.euler) - 1, l, r)
-
-    def distance(self, u, v):
-        ancestor = self.lca(u, v)
-        return self.depth[u] + self.depth[v] - 2 * self.depth[ancestor]
+    # Example:
+    # update(1, 0, n-1, idx, val)
+    # print(query(1, 0, n-1, ql, qr))
