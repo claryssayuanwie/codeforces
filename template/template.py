@@ -8,6 +8,9 @@ def solve():
     a = [int(input()) for _ in range(t)]       # Known number of lines
     a = list(map(int, open(0).read().split()))  # Unknown number of lines
     s = input()                             # a string:           abcde
+    grid = open(0).read().splitlines()
+    n = len(grid)       # Number of rows
+    m = len(grid[0])    # Number of columns
 
     # replace with logic
     ans = 0
