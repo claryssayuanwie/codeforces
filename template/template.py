@@ -5,6 +5,8 @@ def solve():
     n = int(input())                        # one number:         5
     n, k = map(int, input().split())        # few named numbers:  5 3
     a = list(map(int, input().split()))     # list of numbers:    1 2 3 4 5
+    a = [int(input()) for _ in range(t)]       # Known number of lines
+    a = list(map(int, open(0).read().split()))  # Unknown number of lines
     s = input()                             # a string:           abcde
 
     # replace with logic
