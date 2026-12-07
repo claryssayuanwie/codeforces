@@ -1,26 +1,20 @@
-def apply(n, g): # n num on screen, g generator
-    # check if generator is a str that only contains digits
-    if g.isdigit():
-        return int(str(n) + g)
-    if g[0] == '*':
-        return n * int(g[1:])
-    if g[0] == '/':
-            return n // int(g[1:])
-    # split generator A-> B
-    if '->' in g:
-         a, b = g.split('->')
-         return int(str(n).replace(a, b))
-    if g == 'oct':
-         return int(oct(n)[2:])
-    if g == 'bksp':
-         return n // 10
-    return int(str(n) + g)
-    
+from collections import Counter, defaultdict
 
 def solve():
-    generators = [g.strip('[]') for g in input().split()]
-    set = {0}
-    for _ in range(3):
-         set |= {apply(n, g) for n in set for g in generators}
-    return sum(set)
-print(solve())
+    # --- input: keep what the problem needs, delete the rest ---
+    n = int(input())                        # one number:         5
+    n, k = map(int, input().split())        # few named numbers:  5 3
+    a = list(map(int, input().split()))     # list of numbers:    1 2 3 4 5
+    a = [int(input()) for _ in range(t)]       # Known number of lines
+    a = list(map(int, open(0).read().split()))  # Unknown number of lines
+    s = input()                             # a string:           abcde
+
+    # replace with logic
+    ans = 0
+    return ans
+
+t = int(input())
+for _ in range(t):
+    print(solve())
+
+# single test case: delete the t loop and just use print(solve())
